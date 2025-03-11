@@ -90,3 +90,9 @@ Este módulo permite conectar la salida de un comando con la entrada de otro usa
 ---
 
 Este desglose organiza las funciones del proyecto para facilitar la colaboración en equipo, permitiendo asignar tareas de forma clara y eficiente.
+
+
+
+## Wikis
+
+[WritingYourOwnShell.pdf](https://www.cs.purdue.edu/homes/grr/SystemsProgrammingBook/Book/Chapter5-WritingYourOwnShell.pdf)
