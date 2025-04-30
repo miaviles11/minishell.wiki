@@ -49,21 +49,21 @@
 
 | **Input Command**                                  | **Description**                            | **Expected Output**           |
 | -------------------------------------------------- | ------------------------------------------ | ----------------------------- |
-| `export VAR="Hello"`<br>`echo $VAR`                | Sets `VAR` to "Hello" and prints it.       | `Hello`                       |
-| `export VAR="Hello World"`<br>`echo $VAR`          | Sets `VAR` to "Hello World" and prints it. | `Hello World`                 |
-| `export VAR="Hello"`<br>`unset VAR`<br>`echo $VAR` | Unsets `VAR` and attempts to print it.     | No output.                    |
-| `echo "$PATH"`                                     | Prints the current `PATH` variable.        | The system's `PATH` variable. |
-| `export VAR="Hello"`<br>`echo "$VAR World"`        | Expands `VAR` and appends "World".         | `Hello World`                 |
+| `export VAR="Hello"`<br>`echo $VAR`                | ✅ Sets `VAR` to "Hello" and prints it.       | `Hello`                       |
+| `export VAR="Hello World"`<br>`echo $VAR`          | ✅ Sets `VAR` to "Hello World" and prints it. | `Hello World`                 |
+| `export VAR="Hello"`<br>`unset VAR`<br>`echo $VAR` | ✅ Unsets `VAR` and attempts to print it.     | No output.                    |
+| `echo "$PATH"`                                     | ✅ Prints the current `PATH` variable.        | The system's `PATH` variable. |
+| `export VAR="Hello"`<br>`echo "$VAR World"`        | ✅ Expands `VAR` and appends "World".         | `Hello World`                 |
 
 ### **Single and Double Quotes**
 
 | **Input Command**          | **Description**                             | **Expected Output**        |
 | -------------------------- | ------------------------------------------- | -------------------------- |
-| `"echo Hello World"`       | Fails to print, as bash thinks it is a cmd. | `Error: command not found` |
-| `echo "Hello ""World"`     | Prints 'Hello "World"' with mixed quotes.   | `Hello World`              |
-| `""ec''ho"" "Hello World"` | Prints 'Hello "World"' with mixed quotes.   | `Hello World`              |
-| `echo "Hello 'World'"`     | Prints "Hello 'World'" with mixed quotes.   | `Hello 'World'`            |
-| `echo 'Hello "World"'`     | Prints 'Hello "World"' with mixed quotes.   | `Hello "World"`            |
+| `"echo Hello World"`       | ✅ Fails to print, as bash thinks it is a cmd. | `Error: command not found` |
+| `echo "Hello ""World"`     | ✅ Prints 'Hello "World"' with mixed quotes.   | `Hello World`              |
+| `""ec''ho"" "Hello World"` | ✅ Prints 'Hello "World"' with mixed quotes.   | `Hello World`              |
+| `echo "Hello 'World'"`     | ✅ Prints "Hello 'World'" with mixed quotes.   | `Hello 'World'`            |
+| `echo 'Hello "World"'`     | ✅ Prints 'Hello "World"' with mixed quotes.   | `Hello "World"`            |
 
 ### **Variable Expansion and Quotes combination**
 
