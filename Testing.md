@@ -118,18 +118,18 @@
 
 | **Input Command**     | **Description**                            | **Expected Output**                       |
 | --------------------- | ------------------------------------------ | ----------------------------------------- |
-| `ctrl-C`              | Sends `SIGINT` during an empty prompt.     | Prints a new prompt on a new line.        |
-| `ctrl-C` during `cat` | Sends `SIGINT` during a blocking command.  | Interrupts `cat` and prints a new prompt. |
-| `ctrl-\`              | Sends `SIGQUIT` during an empty prompt.    | Does nothing.                             |
-| `ctrl-\` during `cat` | Sends `SIGQUIT` during a blocking command. | Does nothing.                             |
-| `ctrl-D`              | Sends `EOF` during an empty prompt.        | Exits the shell.                          |
-| `ctrl-D` during `cat` | Sends `EOF` during a blocking command.     | Exits `cat` and returns to the shell.     |
+| `ctrl-C`              | ✅ Sends `SIGINT` during an empty prompt.     | Prints a new prompt on a new line.        |
+| `ctrl-C` during `cat` | ✅ Sends `SIGINT` during a blocking command.  | Interrupts `cat` and prints a new prompt. |
+| `ctrl-\`              | ✅ Sends `SIGQUIT` during an empty prompt.    | Does nothing.                             |
+| `ctrl-\` during `cat` | ✅ Sends `SIGQUIT` during a blocking command. | Does nothing.                             |
+| `ctrl-D`              | ✅ Sends `EOF` during an empty prompt.        | Exits the shell.                          |
+| `ctrl-D` during `cat` | ✅ Sends `EOF` during a blocking command.     | Exits `cat` and returns to the shell.     |
 
 ### **SHLVL (Shell Level)**
 
 | **Input Command**           | **Description**                                   | **Expected Output**                   |
 | --------------------------- | ------------------------------------------------- | ------------------------------------- |
-| `echo $SHLVL`               | Prints the current shell level.                   | `1` (or incremented value if nested). |
-| `./minishell`               | Starts a nested Minishell.                        | `$SHLVL` is incremented by `1`.       |
-| `./minishell` inside itself | Starts another nested Minishell.                  | `$SHLVL` is incremented by `1`.       |
+| `echo $SHLVL`               | ✅ Prints the current shell level.                   | `1` (or incremented value if nested). |
+| `./minishell`               | ✅ Starts a nested Minishell.                        | `$SHLVL` is incremented by `1`.       |
+| `./minishell` inside itself | ✅ Starts another nested Minishell.                  | `$SHLVL` is incremented by `1`.       |
 | `env \| grep SHLVL`         | Prints the `SHLVL` variable from the environment. | `SHLVL=<value>`                       |
