@@ -17,11 +17,11 @@
 
 | **Input Command**                            | **Description**                                                        | **Expected Output**       |
 | -------------------------------------------- | ---------------------------------------------------------------------- | ------------------------- |
-| `echo "Hello"`                               | Prints "Hello" in interactive mode.                                    | `Hello`                   |
-| `ls`                                         | Lists files in the current directory.                                  | List of files.            |
-| `echo "Hello" \| grep "H" \| wc -l`          | Pipes "Hello" through `grep` and counts lines.                         | `1`                       |
-| `ls -la \| grep "txt" \| wc -l`              | Lists files, filters `.txt` files, and counts them.                    | Number of `.txt` files.   |
-| `cat < input.txt \| grep "pattern" \| wc -l` | Reads from `input.txt`, filters lines with "pattern", and counts them. | Number of matching lines. |
+| `echo "Hello"`                               | ✅ Prints "Hello" in interactive mode.                                    | `Hello`                   |
+| `ls`                                         | ✅ Lists files in the current directory.                                  | List of files.            |
+| `echo "Hello" \| grep "H" \| wc -l`          | ✅ Pipes "Hello" through `grep` and counts lines.                         | `1`                       |
+| `ls -la \| grep "txt" \| wc -l`              | ✅ Lists files, filters `.txt` files, and counts them.                    | Number of `.txt` files.   |
+| `cat < input.txt \| grep "pattern" \| wc -l` | ✅ Reads from `input.txt`, filters lines with "pattern", and counts them. | Number of matching lines. |
 
 ### **Non-Interactive Mode**
 
