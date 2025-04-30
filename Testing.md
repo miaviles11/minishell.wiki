@@ -2,7 +2,7 @@
 
 | **Input Command**                                                                                       | **Description**                                                                   |
 | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `""ec''ho"" "Welcome to our 'minishell', I am $USER"`                                                   | Prints 'Welcome to our 'minishell', I am \<USER\>' with mixed quotes.             |
+| `""ec''ho"" "Welcome to our 'minishell', I am $USER"`                                                   | ✅ Prints 'Welcome to our 'minishell', I am \<USER\>' with mixed quotes.             |
 | `export VAR="cat << EOF" VAR1 VAR2= VAR3=""`<br>`$VAR` <br> `env \| grep VAR` <br> `export \| grep VAR` | Creates new VARS, expands `$VAR`, and shows the difference between env and export |
 | `mkdir -p t/t/`<br>`cd t/t/`<br>`pwd`<br>`cd -`<br>`env \| grep PWD`                                    | ✅ Checks `cd` behavior in different scenarios.                                      |
 | `echo "exit -1" > our_file`<br>`./minishell < our_file`<br>`echo $?`                                    | Exits a non-interactive Minishell with status `255`.                              |
