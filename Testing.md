@@ -74,10 +74,10 @@
 | `export CMD="echo Hello"`<br>`$CMD`                           | Expands `$CMD` to execute `echo Hello`.          | `Hello`                                    |
 | `export CMD="grep pattern"`<br>`echo "Hello pattern" \| $CMD` | Expands `$CMD` to filter "pattern".              | `Hello pattern`                            |
 | `export CMD="cat << EOF"`<br>`$CMD`                           | Expands `$CMD`, but it fails to use a heredoc.   | `Error: <</EOF: No such file or directory` |
-| `echo "ls \| wc -l"`                                          | Treats `ls \| wc -l` as a literal string.        | `ls \| wc -l`                              |
-| `export CMD="ls \| wc -l"`<br>`echo "$CMD"`                   | Prints the value of `$CMD` without executing it. | `ls \| wc -l`                              |
+| `echo "ls \| wc -l"`                                          | ✅ Treats `ls \| wc -l` as a literal string.        | `ls \| wc -l`                              |
+| `export CMD="ls \| wc -l"`<br>`echo "$CMD"`                   | ✅ Prints the value of `$CMD` without executing it. | `ls \| wc -l`                              |
 | `export CMD="ls \| wc -l"`<br>`"$CMD"`                        | Executes `$CMD` commands.                        | `<Number of files>`                        |
-| `echo "Hello \| grep H"`                                      | Treats `\|` as part of the string.               | `Hello \| grep H`                          |
+| `echo "Hello \| grep H"`                                      | ✅ Treats `\|` as part of the string.               | `Hello \| grep H`                          |
 
 ### **Heredocs with Quoted Limiters**
 
