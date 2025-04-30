@@ -84,8 +84,8 @@
 | **Input Command**                        | **Description**                                          | **Expected Output** |
 | ---------------------------------------- | -------------------------------------------------------- | ------------------- |
 | `cat << EOF`<br>`$USER`<br>`EOF`         | Uses an unquoted limiter to expand `$USER`.              | Current username.   |
-| `cat << "EOF"`<br>`Hello $USER`<br>`EOF` | Uses a quoted limiter to prevent `$USER` expansion.      | `Hello $USER`       |
-| `cat << 'EOF'`<br>`Hello $USER`<br>`EOF` | Uses a single-quoted limiter to treat `$USER` literally. | `Hello $USER`       |
+| `cat << "EOF"`<br>`Hello $USER`<br>`EOF` | ✅ Uses a quoted limiter to prevent `$USER` expansion.      | `Hello $USER`       |
+| `cat << 'EOF'`<br>`Hello $USER`<br>`EOF` | ✅ Uses a single-quoted limiter to treat `$USER` literally. | `Hello $USER`       |
 
 ### **Built-in Commands**
 
