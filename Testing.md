@@ -105,12 +105,12 @@
 
 | **Input Command**                        | **Description**                                         | **Expected Output**                                                    |
 | ---------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `ls /nonexistent`                        | Attempts to list a non-existent directory.              | `Error: no such file or directory`, exit code `1`.                     |
-| `cat /nonexistent/file.txt`              | Attempts to read a non-existent file.                   | `Error: no such file or directory`, exit code `1`.                     |
+| `ls /nonexistent`                        | ✅ Attempts to list a non-existent directory.              | `Error: no such file or directory`, exit code `2`.                     |
+| `cat /nonexistent/file.txt`              | ✅ Attempts to read a non-existent file.                   | `Error: no such file or directory`, exit code `1`.                     |
 | `echo "Hello" >`                         | Ends with a redirection without a file.                 | `Error: syntax error near unexpected token \`newline'`, exit code `2`. |
 | `ls \|`                                  | Ends with a pipe without a command.                     | `Error: syntax error near unexpected token \`newline'`, exit code `2`. |
 | `chmod 000 non_x_file`<br>`./non_x_file` | Attempts to execute a file without execute permissions. | `Error: permission denied`, exit code `126`.                           |
-| `nonexistent_command`                    | Attempts to run a command that does not exist.          | `Error: command not found`, exit code `127`.                           |
+| `nonexistent_command`                    | ✅ Attempts to run a command that does not exist.          | `Error: command not found`, exit code `127`.                           |
 | `exit 42`                                | Exits the shell with status `42`.                       | Shell exits with code `42`.                                            |
 | `exit -1`                                | Exits the shell with status `255` (overflow behavior).  | Shell exits with code `255`.                                           |
 
