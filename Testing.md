@@ -27,23 +27,23 @@
 
 | **Input Command**                       | **Description**                                       | **Expected Output**                          |
 | --------------------------------------- | ----------------------------------------------------- | -------------------------------------------- |
-| `echo "Hello" \| ./minishell`           | Pipes "Hello" into Minishell in non-interactive mode. | `Hello`                                      |
-| `ls \| ./minishell`                     | Pipes `ls` output into Minishell.                     | List of files.                               |
+| `echo "Hello" \| ./minishell`           | ✅ Pipes "Hello" into Minishell in non-interactive mode. | `Hello`                                      |
+| `ls \| ./minishell`                     | ✅ Pipes `ls` output into Minishell.                     | List of files.                               |
 | `echo "exit 42" \| ./minishell`         | ✅ Exits Minishell with status `42`.                     | Shell exits with code `42`.                  |
 | `echo "invalid_command" \| ./minishell` | ✅ Runs an invalid command in non-interactive mode.      | `Error: command not found`, exit code `127`. |
-| `echo "echo $SHLVL" \| ./minishell`     | Prints the shell level in non-interactive mode.       | `1` (or incremented value if nested).        |
+| `echo "echo $SHLVL" \| ./minishell`     | ✅ Prints the shell level in non-interactive mode.       | `1` (or incremented value if nested).        |
 
 ### **Redirections**
 
 | **Input Command**                                                                         | **Description**                                                                     | **Expected Output**                                                    |
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `cat < input.txt > output.txt`                                                            | ✅ Reads from `input.txt` and writes to `output.txt`.                                  | No output, but `output.txt` contains the content of `input.txt`.       |
-| `echo "Hello" > file.txt \| cat < file.txt`                                               | Writes "Hello" to `file.txt` and reads it back.                                     | `Hello`                                                                |
-| `echo "Hello" >> file.txt \| cat < file.txt`                                              | Appends "Hello" to `file.txt` and reads it back.                                    | `Hello` appended to the existing content.                              |
+| `echo "Hello" > file.txt \| cat < file.txt`                                               | ✅ Writes "Hello" to `file.txt` and reads it back.                                     | `Hello`                                                                |
+| `echo "Hello" >> file.txt \| cat < file.txt`                                              | ✅ Appends "Hello" to `file.txt` and reads it back.                                    | `Hello` appended to the existing content.                              |
 | `grep "pattern" < input.txt > output.txt`                                                 | ✅ Filters lines with "pattern" and writes to `output.txt`.                            | No output, but `output.txt` contains matching lines.                   |
 | `cat << EOF > output.txt`<br>`Hello`<br>`EOF`                                             | ✅ Writes "Hello" to `output.txt` using a heredoc.                                     | No output, but `output.txt` contains `Hello`.                          |
-| `cat << EOF \| cat << EOL`<br>`Hello`<br>`EOF`<br>`World`<br>`EOL`                        | Uses nested heredocs to try write "Hello" and "World". Only the last word is saved. | `World`, the result is piped, and both heredoc contents are processed. |
-| `cat <<L1 <<L2 <<L3 \| tee out`<br>`First`<br>`L1`<br>`Second`<br>`L2`<br>`Third`<br>`L3` | Uses multiple nested heredocs. Only the last one is saved, but all are processed.   | `Third`, `out` contains `Third` only.                                  |
+| `cat << EOF \| cat << EOL`<br>`Hello`<br>`EOF`<br>`World`<br>`EOL`                        | ✅ Uses nested heredocs to try write "Hello" and "World". Only the last word is saved. | `World`, the result is piped, and both heredoc contents are processed. |
+| `cat <<L1 <<L2 <<L3 \| tee out`<br>`First`<br>`L1`<br>`Second`<br>`L2`<br>`Third`<br>`L3` | ✅ Uses multiple nested heredocs. Only the last one is saved, but all are processed.   | `Third`, `out` contains `Third` only.                                  |
 
 ### **Environment Variables**
 
@@ -70,10 +70,10 @@
 | **Input Command**                                             | **Description**                                  | **Expected Output**                        |
 | ------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------ |
 | `echo "Hello \$USER"`                                         | Expands `$USER` in double quotes.                | `Hello <username>`                         |
-| `echo 'Hello \$USER'`                                         | Does not expand `$USER` in single quotes.        | `Hello $USER`                              |
+| `echo 'Hello \$USER'`                                         | ✅ Does not expand `$USER` in single quotes.        | `Hello $USER`                              |
 | `export CMD="echo Hello"`<br>`$CMD`                           | Expands `$CMD` to execute `echo Hello`.          | `Hello`                                    |
 | `export CMD="grep pattern"`<br>`echo "Hello pattern" \| $CMD` | Expands `$CMD` to filter "pattern".              | `Hello pattern`                            |
-| `export CMD="cat << EOF"`<br>`$CMD`                           | Expands `$CMD`, but it fails to use a heredoc.   | `Error: <</EOF: No such file or directory` |
+| `export CMD="cat << EOF"`<br>`$CMD`                           | ✅ Expands `$CMD`, but it fails to use a heredoc.   | `Error: <</EOF: No such file or directory` |
 | `echo "ls \| wc -l"`                                          | ✅ Treats `ls \| wc -l` as a literal string.        | `ls \| wc -l`                              |
 | `export CMD="ls \| wc -l"`<br>`echo "$CMD"`                   | ✅ Prints the value of `$CMD` without executing it. | `ls \| wc -l`                              |
 | `export CMD="ls \| wc -l"`<br>`"$CMD"`                        | Executes `$CMD` commands.                        | `<Number of files>`                        |
@@ -95,7 +95,7 @@
 | `echo -n -nnnnnnn "Hello"`                                                                               | Prints "Hello" without a newline.                                         | `Hello`                                                                               |
 | `env \| grep PWD`                                                                                        | ✅ Prints environment variables and filters `PWD`.                           | The `PWD` and `OLDPWD` variable.                                                      |
 | `env`                                                                                                    | ✅ Displays environment variables that are currently active in the shell.    | List environment. Excludes variables declared with `export` but not assigned a value. |
-| `export`                                                                                                 | Displays all exported variables, including those without assigned values. | Includes variables declared with `export` even without value.                         |
+| `export`                                                                                                 | ✅ Displays all exported variables, including those without assigned values. | Includes variables declared with `export` even without value.                         |
 | `cd /tmp`<br>`pwd`                                                                                       | ✅ Changes to `/tmp` and prints the current directory.                       | `/tmp`                                                                                |
 | `cd ..`<br>`pwd`                                                                                         | ✅ Changes to the parent directory and prints it.                            | Parent directory path.                                                                |
 | `cd -`                                                                                                   | ✅ Switches back to the previous directory.                                  | Path of the previous directory.                                                       |
@@ -108,11 +108,11 @@
 | `ls /nonexistent`                        | ✅ Attempts to list a non-existent directory.              | `Error: no such file or directory`, exit code `2`.                     |
 | `cat /nonexistent/file.txt`              | ✅ Attempts to read a non-existent file.                   | `Error: no such file or directory`, exit code `1`.                     |
 | `echo "Hello" >`                         | Ends with a redirection without a file.                 | `Error: syntax error near unexpected token \`newline'`, exit code `2`. |
-| `ls \|`                                  | Ends with a pipe without a command.                     | `Error: syntax error near unexpected token \`newline'`, exit code `2`. |
-| `chmod 000 non_x_file`<br>`./non_x_file` | Attempts to execute a file without execute permissions. | `Error: permission denied`, exit code `126`.                           |
+| `ls \|`                                  | ✅ Ends with a pipe without a command.                     | `Error: syntax error near unexpected token \`newline'`, exit code `2`. |
+| `chmod 000 non_x_file`<br>`./non_x_file` | ✅ Attempts to execute a file without execute permissions. | `Error: permission denied`, exit code `126`.                           |
 | `nonexistent_command`                    | ✅ Attempts to run a command that does not exist.          | `Error: command not found`, exit code `127`.                           |
-| `exit 42`                                | Exits the shell with status `42`.                       | Shell exits with code `42`.                                            |
-| `exit -1`                                | Exits the shell with status `255` (overflow behavior).  | Shell exits with code `255`.                                           |
+| `exit 42`                                | ✅ Exits the shell with status `42`.                       | Shell exits with code `42`.                                            |
+| `exit -1`                                | ✅ Exits the shell with status `255` (overflow behavior).  | Shell exits with code `255`.                                           |
 
 ### **Signals**
 
@@ -132,4 +132,4 @@
 | `echo $SHLVL`               | ✅ Prints the current shell level.                   | `1` (or incremented value if nested). |
 | `./minishell`               | ✅ Starts a nested Minishell.                        | `$SHLVL` is incremented by `1`.       |
 | `./minishell` inside itself | ✅ Starts another nested Minishell.                  | `$SHLVL` is incremented by `1`.       |
-| `env \| grep SHLVL`         | Prints the `SHLVL` variable from the environment. | `SHLVL=<value>`                       |
+| `env \| grep SHLVL`         | ✅ Prints the `SHLVL` variable from the environment. | `SHLVL=<value>`                       |
