@@ -3,11 +3,11 @@
 | **Input Command**                                                                                       | **Description**                                                                   |
 | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `""ec''ho"" "Welcome to our 'minishell', I am $USER"`                                                   | ✅ Prints 'Welcome to our 'minishell', I am \<USER\>' with mixed quotes.             |
-| `export VAR="cat << EOF" VAR1 VAR2= VAR3=""`<br>`$VAR` <br> `env \| grep VAR` <br> `export \| grep VAR` | Creates new VARS, expands `$VAR`, and shows the difference between env and export |
+| `export VAR="cat << EOF" VAR1 VAR2= VAR3=""`<br>`$VAR` <br> `env \| grep VAR` <br> `export \| grep VAR` | ✅ Creates new VARS, expands `$VAR`, and shows the difference between env and export |
 | `mkdir -p t/t/`<br>`cd t/t/`<br>`pwd`<br>`cd -`<br>`env \| grep PWD`                                    | ✅ Checks `cd` behavior in different scenarios.                                      |
-| `echo "exit -1" > our_file`<br>`./minishell < our_file`<br>`echo $?`                                    | Exits a non-interactive Minishell with status `255`.                              |
+| `echo "exit -1" > our_file`<br>`./minishell < our_file`<br>`echo $?`                                    | ✅ Exits a non-interactive Minishell with status `255`.                              |
 | `cat <<lim<<$VAR \| tee out`<br>`We are finishing`<br>`lim`<br>`Thanks for watching`<br>`$VAR`          | Uses multiple nested heredocs. Only the last one is saved, but all are processed. |
-| `exit bye`                                                                                              | Exits the shell with an error.                                                    |
+| `exit bye`                                                                                              | ✅ Exits the shell with an error.                                                    |
 
 ---
 
