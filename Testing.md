@@ -120,7 +120,7 @@
 | --------------------- | ------------------------------------------ | ----------------------------------------- |
 | `ctrl-C`              | ✅ Sends `SIGINT` during an empty prompt.     | Prints a new prompt on a new line.        |
 | `ctrl-C` during `cat` | ✅ Sends `SIGINT` during a blocking command.  | Interrupts `cat` and prints a new prompt. |
-| `ctrl-\`              | ✅ Sends `SIGQUIT` during an empty prompt.    | Does nothing.                             |
+| `ctrl-\`              |     Sends `SIGQUIT` during an empty prompt.    | Does nothing.                             |
 | `ctrl-\` during `cat` | ✅ Sends `SIGQUIT` during a blocking command. | Does nothing.                             |
 | `ctrl-D`              | ✅ Sends `EOF` during an empty prompt.        | Exits the shell.                          |
 | `ctrl-D` during `cat` | ✅ Sends `EOF` during a blocking command.     | Exits `cat` and returns to the shell.     |
