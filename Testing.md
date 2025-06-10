@@ -76,7 +76,7 @@
 | `export CMD="cat << EOF"`<br>`$CMD`                           | ✅ Expands `$CMD`, but it fails to use a heredoc.   | `Error: <</EOF: No such file or directory` |
 | `echo "ls \| wc -l"`                                          | ✅ Treats `ls \| wc -l` as a literal string.        | `ls \| wc -l`                              |
 | `export CMD="ls \| wc -l"`<br>`echo "$CMD"`                   | ✅ Prints the value of `$CMD` without executing it. | `ls \| wc -l`                              |
-| `export CMD="ls \| wc -l"`<br>`"$CMD"`                        | Executes `$CMD` commands.                        | `<Number of files>`                        |
+| `export CMD="ls \| wc -l"`<br>`"$CMD"`                        | ✅ Executes `$CMD` commands.                        | `<Number of files>`                        |
 | `echo "Hello \| grep H"`                                      | ✅ Treats `\|` as part of the string.               | `Hello \| grep H`                          |
 
 ### **Heredocs with Quoted Limiters**
